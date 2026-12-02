@@ -168,11 +168,13 @@ opcache is disabled from revalidating).
 
 **Uncommitted git changes are listed and require confirmation before any deploy step runs.**
 
-When git is installed and the source is a work tree, `deploy.sh` checks
-`git status --porcelain`. It lists changes and waits for Enter; Ctrl+C
-aborts. `--dry-run` warns but does not wait. Non-terminal stdin (e.g. CI)
-continues without confirmation so automated deploys do not hang. Deploying
-without git is supported.
+When git is installed and the source is the root of a work tree,
+`deploy.sh` checks `git status --porcelain`. It lists changes and waits
+for Enter; Ctrl+C aborts. Parent repositories are ignored: a script in a
+subfolder of a larger git project never inspects or warns about changes
+outside its own folder. `--dry-run` warns but does not wait.
+Non-terminal stdin (e.g. CI) continues without confirmation so automated
+deploys do not hang. Deploying without git is supported.
 
 ## Versioning
 

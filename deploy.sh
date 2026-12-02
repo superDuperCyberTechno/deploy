@@ -38,7 +38,7 @@ readonly PROG
 # Semantic version (https://semver.org): bump MAJOR on breaking changes,
 # MINOR on backward-compatible additions, PATCH on backward-compatible
 # fixes.
-readonly VERSION="4.0.1"
+readonly VERSION="4.0.2"
 
 # Available boilerplate config names. Hardcoded: the .conf.sh files are
 # not shipped next to the script but downloaded from the public GitHub
@@ -533,10 +533,15 @@ trap cleanup EXIT
 # --- Uncommitted changes safety net ----------------------------------------
 # Refuse to run silently on a dirty tree: list the uncommitted changes in
 # the source directory and wait for confirmation before any deploy step
-# runs. git is optional; --dry-run never waits.
+# runs. git is optional; --dry-run never waits. Only a repo rooted exactly
+# at the source directory is inspected: git -C walks up parent folders, so
+# --show-cdup must be empty to ignore a parent project's work tree.
 if command -v git >/dev/null 2>&1 \
-  && git -C "$SRC" rev-parse --is-inside-work-tree >/dev/null 2>&1; then
-  mapfile -t dirty_lines < <(git -C "$SRC" status --porcelain 2>/dev/null || true)
+  && git -C "$SRC" rev-parse --is-inside-work-tree >/dev/null 2>&1 \
+  && [[ -z "$(git -C "$SRC" rev-parse --show-cdup 2>/dev/null)" ]]; then
+  # -- . keeps the listing inside the source even if the repo root moves.
+  mapfile -t dirty_lines < \
+    <(git -C "$SRC" status --porcelain -- . 2>/dev/null || true)
   if (( ${#dirty_lines[@]} > 0 )); then
     warn "uncommitted changes detected in ${SRC}:"
     for line in "${dirty_lines[@]}"; do
