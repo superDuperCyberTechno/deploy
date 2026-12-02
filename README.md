@@ -1,4 +1,4 @@
-# deploy 4.0.1
+# deploy 4.0.2
 
 Project-agnostic deployment script: syncs any project directly into a
 server folder with **rsync** over SSH, using **SSH keys only** and acting

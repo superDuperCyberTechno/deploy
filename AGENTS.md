@@ -5,3 +5,4 @@ When working on this project, follow these rules...
 - Automatically maintain the semantic versioning and notify the user when doing so
 - For all shell code, follow the Google Shell Style Guide: https://google.github.io/styleguide/shellguide.html
 - When adding config variables, make sure the update includes sane defaults in order to maintain backwards compatibility with older config files
+- When updating the semantic version, make sure to update the version number everywhere (including the script itself, README.md etc.)
